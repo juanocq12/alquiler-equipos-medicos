@@ -25,7 +25,7 @@ Adaptación de la profundización autónoma, la autoauditoría y la sustentació
 - [x] La CI ejecuta instalación limpia, generación/deploy de migraciones, pruebas unitarias, integración PostgreSQL, smoke test MCP y build de Compose.
 - [x] La interfaz cliente demuestra login, catálogo, solicitud/cancelación y notificaciones en tiempo real.
 - [x] No se encontró `.env` en seguimiento ni en el historial Git consultado; los secretos reales deben seguir fuera del repositorio.
-- [ ] Probar desde una carpeta clonada limpia con `docker compose up --build -d`, seed y colección Postman.
+- [x] Validar desde un clon limpio de `main`: `npm ci`, generación Prisma, Compose, seed, `/salud`, login y catálogo; pasaron 13 pruebas estándar y 2 de integración PostgreSQL.
 - [ ] Vincular Railway con el repositorio y activar despliegue automático condicionado a CI; requiere acceso al proyecto y su token.
 - [ ] Configurar Railway, base gestionada, dominio HTTPS, variables, seed de administrador y persistencia de imágenes.
 - [ ] Configurar credenciales SMTP y demostrar el envío real. La tasa externa ya está implementada, con timeout y caché.
@@ -34,4 +34,4 @@ Adaptación de la profundización autónoma, la autoauditoría y la sustentació
 
 La rúbrica de Semana 18 distribuye la nota así: funcionalidad 35%, arquitectura/código 25%, seguridad/despliegue 20% y sustentación/trabajo en equipo 20%. Los extras priorizan el MCP demostrado en vivo, las pruebas del flujo principal en CI, Swagger, hardening evidenciado y los servicios desplegados.
 
-La guía pide un commit final etiquetado. No se crea ni sube ninguno en este trabajo, de acuerdo con la instrucción del usuario de no hacer commits ni push; ese paso de entrega queda pendiente de autorización.
+La guía pide etiquetar la entrega final; el commit de esta revisión se publicará con el tag `entrega-semana-18`. El despliegue público, las credenciales SMTP y la URL de producción aún requieren configuración en las cuentas correspondientes; no se guardan secretos en el repositorio.
