@@ -1,5 +1,6 @@
 import prisma from '../utils/prisma.js';
 import { badRequest, conflict, notFound } from '../utils/errors.js';
+import { puedeCambiarEstadoAlquiler } from '../domain/estado-alquiler.js';
 
 const alquilerInclude = {
   usuario: {
@@ -113,5 +114,55 @@ export async function crearAlquiler({ usuarioId, fechaInicio, fechaFin, items })
       where: { id: alquiler.id },
       include: alquilerInclude
     });
+  });
+}
+
+async function cambiarEstadoEnTransaccion(tx, alquiler, nuevoEstado) {
+  if (!puedeCambiarEstadoAlquiler(alquiler.estado, nuevoEstado)) {
+    throw conflict(`No se puede cambiar el alquiler de ${alquiler.estado} a ${nuevoEstado}`);
+  }
+
+  const cambio = await tx.alquiler.updateMany({
+    where: { id: alquiler.id, estado: alquiler.estado },
+    data: { estado: nuevoEstado }
+  });
+  if (cambio.count !== 1) {
+    throw conflict('El alquiler cambió mientras se procesaba la solicitud');
+  }
+
+  if (nuevoEstado === 'CANCELADO' || nuevoEstado === 'FINALIZADO') {
+    const cantidades = new Map();
+    for (const item of alquiler.items) {
+      cantidades.set(item.equipoId, (cantidades.get(item.equipoId) || 0) + item.cantidad);
+    }
+    for (const [equipoId, cantidad] of cantidades) {
+      await tx.equipo.update({
+        where: { id: equipoId },
+        data: { stock: { increment: cantidad } }
+      });
+    }
+  }
+
+  return tx.alquiler.findUnique({
+    where: { id: alquiler.id },
+    include: alquilerInclude
+  });
+}
+
+export async function actualizarEstadoAlquiler(id, nuevoEstado) {
+  return prisma.$transaction(async (tx) => {
+    const alquiler = await tx.alquiler.findUnique({ where: { id }, include: { items: true } });
+    if (!alquiler) throw notFound('Alquiler no encontrado');
+    return cambiarEstadoEnTransaccion(tx, alquiler, nuevoEstado);
+  });
+}
+
+export async function cancelarAlquiler(id, { userId, esAdmin }) {
+  return prisma.$transaction(async (tx) => {
+    const alquiler = await tx.alquiler.findUnique({ where: { id }, include: { items: true } });
+    if (!alquiler || (!esAdmin && alquiler.usuarioId !== userId)) {
+      throw notFound('Alquiler no encontrado');
+    }
+    return cambiarEstadoEnTransaccion(tx, alquiler, 'CANCELADO');
   });
 }

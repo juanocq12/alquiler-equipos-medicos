@@ -15,7 +15,7 @@ export function requireAuth(req, res, next) {
 
   try {
     const token = authHeader.replace(/^Bearer\s+/i, '');
-    const payload = jwt.verify(token, secret);
+    const payload = jwt.verify(token, secret, { algorithms: ['HS256'] });
     if (!payload || typeof payload !== 'object' ||
         !Number.isInteger(payload.userId) ||
         !['CLIENTE', 'ADMIN'].includes(payload.role)) {

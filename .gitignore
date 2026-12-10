@@ -1,6 +1,7 @@
 # Node
-/node_modules
+**/node_modules/
 /src/generated/prisma/
+/uploads/
 
 # Logs
 npm-debug.log*

@@ -15,7 +15,7 @@ function crearToken(usuario) {
   return jwt.sign(
     { userId: usuario.id, email: usuario.email, role: usuario.rol },
     getJwtSecret(),
-    { expiresIn: '1h' }
+    { expiresIn: process.env.JWT_EXPIRA || '1h' }
   );
 }
 

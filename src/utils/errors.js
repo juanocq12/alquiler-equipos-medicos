@@ -10,3 +10,4 @@ export const unauthorized = (message = 'No autenticado') => new ErrorHttp(401, m
 export const forbidden = (message = 'No autorizado') => new ErrorHttp(403, message);
 export const notFound = (message = 'Recurso no encontrado') => new ErrorHttp(404, message);
 export const conflict = (message = 'Conflicto') => new ErrorHttp(409, message);
+export const unsupportedMediaType = (message = 'Tipo de archivo no permitido') => new ErrorHttp(415, message);

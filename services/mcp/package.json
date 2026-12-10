@@ -1,0 +1,19 @@
+{
+  "name": "alquiler-domain-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "inspector": "npx @modelcontextprotocol/inspector node src/server.js",
+    "smoke": "node smoke.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "16.6.1",
+    "zod": "^4.6.7"
+  }
+}

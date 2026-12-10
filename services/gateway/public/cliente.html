@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c3a">
+    <title>Alquiler de equipos médicos</title>
+    <link rel="stylesheet" href="/demo/cliente.css?v=3">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/demo/cliente.html" aria-label="Alquiler Salud, inicio">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Alquiler Salud</span>
+      </a>
+      <span class="header-note">Equipos médicos, cerca de ti</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">CUIDADO Y EQUIPAMIENTO</p>
+        <h1>Alquila lo que necesitas para cuidar mejor.</h1>
+        <p>Consulta equipos disponibles, solicita un alquiler y sigue su estado desde un mismo lugar.</p>
+      </section>
+
+      <section id="login-panel" class="panel login-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TU CUENTA</p>
+            <h2>Iniciar sesión</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">↗</span>
+        </div>
+        <form id="login-form" class="login-form">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="tu@correo.com" required>
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit">Entrar a mi cuenta</button>
+        </form>
+        <p id="auth-message" class="notice" role="status" aria-live="polite"></p>
+        <p class="login-footnote">Usa una cuenta creada en el sistema o las credenciales locales de demostración.</p>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">PANEL DE ALQUILERES</p>
+            <h2>Hola, <span id="user-name"></span></h2>
+            <p id="user-role" class="muted"></p>
+          </div>
+          <div class="account-actions">
+            <span id="connection-status" class="connection-status">Conectando…</span>
+            <button id="logout-button" class="button button-secondary" type="button">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <p id="app-message" class="notice" role="status" aria-live="polite"></p>
+
+        <section class="panel content-panel" aria-labelledby="equipment-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CATÁLOGO</p>
+              <h2 id="equipment-title">Equipos disponibles</h2>
+            </div>
+            <span class="section-caption">Precios por día en COP</span>
+          </div>
+          <div id="equipment-grid" class="equipment-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="panel content-panel" aria-labelledby="request-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SOLICITUD</p>
+              <h2 id="request-title">Arma tu alquiler</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="rental-form">
+            <div class="date-grid">
+              <div class="field">
+                <label for="fecha-inicio">Fecha de inicio</label>
+                <input id="fecha-inicio" name="fechaInicio" type="date" required>
+              </div>
+              <div class="field">
+                <label for="fecha-fin">Fecha de devolución</label>
+                <input id="fecha-fin" name="fechaFin" type="date" required>
+              </div>
+            </div>
+            <div class="request-footer">
+              <p id="estimate" class="estimate">Elige cantidades para ver el estimado.</p>
+              <button id="rental-submit" class="button button-primary" type="submit">Solicitar alquiler</button>
+            </div>
+            <p class="form-hint">La solicitud quedará pendiente de confirmación. El stock se reserva al crearla.</p>
+          </form>
+        </section>
+
+        <section class="panel content-panel" aria-labelledby="rentals-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SEGUIMIENTO</p>
+              <h2 id="rentals-title">Mis alquileres</h2>
+            </div>
+          </div>
+          <div id="rentals-list" class="rentals-list" aria-live="polite"></div>
+        </section>
+
+        <section class="events-panel" aria-labelledby="events-title">
+          <div>
+            <p class="eyebrow">ACTUALIZACIONES EN VIVO</p>
+            <h2 id="events-title">Actividad reciente</h2>
+          </div>
+          <ul id="events-list" class="events-list" aria-live="polite"></ul>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Alquiler Salud</span>
+        <span>Una forma sencilla de acceder a equipos médicos.</span>
+      </footer>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/demo/cliente.js?v=3"></script>
+  </body>
+</html>

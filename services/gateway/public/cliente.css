@@ -1,0 +1,640 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172c2b;
+  background: #f3f6f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --green-900: #123c3a;
+  --green-700: #17635d;
+  --green-100: #e8f2ef;
+  --ink: #172c2b;
+  --muted: #647573;
+  --line: #e2e9e6;
+  --white: #fff;
+  --shadow: 0 16px 40px rgb(25 54 49 / 7%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 1%, rgb(222 239 231 / 70%), transparent 34rem),
+    #f3f6f4;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.site-header {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(24px, calc((100vw - 1120px) / 2));
+  border-bottom: 1px solid rgb(226 233 230 / 85%);
+  background: rgb(255 255 255 / 84%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-900);
+  font-size: 17px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green-900);
+  color: white;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.header-note,
+.muted,
+.section-caption,
+.form-hint,
+.login-footnote {
+  color: var(--muted);
+}
+
+.page-shell {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+}
+
+.intro {
+  max-width: 660px;
+  padding: 54px 0 34px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--green-700);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 620px;
+  margin-bottom: 12px;
+  color: var(--green-900);
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.intro > p:last-child {
+  max-width: 560px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.login-panel {
+  max-width: 520px;
+  padding: 28px;
+}
+
+.section-heading,
+.welcome-row,
+.request-footer,
+.account-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2,
+.welcome-row h2,
+.events-panel h2 {
+  margin-bottom: 0;
+  color: var(--green-900);
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+.heading-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 22px;
+}
+
+.login-form,
+.field {
+  display: grid;
+  gap: 9px;
+}
+
+.login-form {
+  gap: 10px;
+}
+
+.login-form label,
+.field label,
+.quantity-control {
+  color: #314644;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-form input,
+.field input,
+.quantity-control input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #d5e0dc;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.login-form input:focus,
+.field input:focus,
+.quantity-control input:focus {
+  border-color: var(--green-700);
+  outline: 3px solid rgb(23 99 93 / 14%);
+}
+
+.login-form label:not(:first-child) {
+  margin-top: 7px;
+}
+
+.button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 750;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  background: var(--green-900);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #1b514d;
+}
+
+.button-secondary {
+  border-color: var(--line);
+  background: white;
+  color: var(--green-900);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #f5f8f6;
+}
+
+.login-form .button {
+  margin-top: 12px;
+}
+
+.login-footnote {
+  margin: 16px 0 0;
+  font-size: 12px;
+}
+
+.notice {
+  min-height: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.notice:not(:empty) {
+  margin-top: 14px;
+}
+
+.notice[data-kind="error"] {
+  color: #a5342b;
+}
+
+.notice[data-kind="success"] {
+  color: #17635d;
+}
+
+.welcome-row {
+  margin: 4px 0 22px;
+}
+
+.welcome-row h2 {
+  font-size: 28px;
+}
+
+.welcome-row .muted {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.account-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.connection-status::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa8a5;
+  content: "";
+}
+
+.connection-status[data-connected="true"]::before {
+  background: #2a9b70;
+  box-shadow: 0 0 0 3px rgb(42 155 112 / 13%);
+}
+
+.content-panel {
+  margin-top: 18px;
+  padding: 24px;
+}
+
+.content-panel > .section-heading {
+  margin-bottom: 18px;
+}
+
+.section-caption {
+  font-size: 12px;
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.equipment-card {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.equipment-image,
+.image-placeholder {
+  width: 90px;
+  height: 90px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  background: #edf4f1;
+  color: var(--green-700);
+  font-size: 27px;
+}
+
+.equipment-info {
+  min-width: 0;
+}
+
+.equipment-info h3 {
+  margin: 1px 0 4px;
+  color: var(--green-900);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.equipment-description {
+  min-height: 36px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.equipment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+}
+
+.equipment-price {
+  color: var(--green-900);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.stock-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  font-size: 12px;
+}
+
+.quantity-control input {
+  width: 76px;
+  min-height: 36px;
+  padding: 6px 8px;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.request-footer {
+  margin-top: 20px;
+}
+
+.estimate {
+  margin: 0;
+  color: var(--green-900);
+  font-weight: 750;
+}
+
+.form-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.rentals-list {
+  display: grid;
+  gap: 12px;
+}
+
+.rental-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.rental-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.rental-title {
+  margin: 0;
+  color: var(--green-900);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.status-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f0f3f2;
+  color: #4a5b58;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+
+.status-badge[data-status="PENDIENTE"] {
+  background: #fff3d9;
+  color: #795300;
+}
+
+.status-badge[data-status="ACTIVO"] {
+  background: #e5f4ec;
+  color: #17633c;
+}
+
+.rental-details,
+.rental-items {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rental-items {
+  margin-top: 5px;
+}
+
+.rental-side {
+  display: grid;
+  justify-items: end;
+  align-content: space-between;
+  gap: 10px;
+}
+
+.rental-total {
+  color: var(--green-900);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.button-cancel {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #ead3d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #a5342b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.button-cancel:hover:not(:disabled) {
+  background: #fff6f5;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #cbd9d4;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.events-panel {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 18px;
+  padding: 22px 4px;
+}
+
+.events-panel h2 {
+  font-size: 17px;
+}
+
+.events-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.events-list li {
+  padding-left: 13px;
+  border-left: 2px solid #b8d7ca;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 34px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    min-height: 62px;
+    padding: 0 20px;
+  }
+
+  .header-note,
+  .section-caption {
+    display: none;
+  }
+
+  .page-shell {
+    width: min(100% - 28px, 560px);
+  }
+
+  .intro {
+    padding: 38px 0 24px;
+  }
+
+  .login-panel,
+  .content-panel {
+    padding: 19px;
+  }
+
+  .equipment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-row {
+    align-items: flex-start;
+  }
+
+  .account-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+  }
+
+  .events-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .date-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .request-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rental-card {
+    grid-template-columns: 1fr;
+  }
+
+  .rental-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

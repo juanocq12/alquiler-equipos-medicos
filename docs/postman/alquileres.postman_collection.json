@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "Alquiler de Equipos Médicos - Semana 8",
+    "name": "Alquiler de Equipos Médicos - Semana 15",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "version": "2.0.0"
+    "version": "3.0.0"
   },
   "item": [
     {
@@ -23,7 +23,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Ana\",\n  \"email\": \"ana@clinica.com\",\n  \"password\": \"123456\"\n}"
+          "raw":           "{\n  \"nombre\": \"Ana\",\n  \"email\": \"ana@clinica.com\",\n  \"password\": \"Cliente123!\"\n}"
         },
         "url": "{{base_url}}/api/auth/register"
       }
@@ -134,14 +134,108 @@
       }
     },
     {
-      "name": "Crear alquiler autenticado",
+      "name": "Crear usuario temporal (ADMIN)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('usuario_temporal_email', `temporal-${Date.now()}@example.test`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('El usuario se crea sin exponer el hash', () => { pm.response.to.have.status(201); pm.expect(pm.response.json()).not.to.have.property('passwordHash'); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set('usuario_temporal_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Usuario temporal Postman\",\n  \"email\": \"{{usuario_temporal_email}}\",\n  \"password\": \"TemporalPass123!\"\n}"
+        },
+        "url": "{{base_url}}/api/usuarios"
+      }
+    },
+    {
+      "name": "Actualizar usuario temporal (ADMIN)",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('El alquiler se crea', () => pm.response.to.have.status(201));"
+              "pm.test('El usuario se actualiza', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Usuario temporal actualizado\"\n}"
+        },
+        "url": "{{base_url}}/api/usuarios/{{usuario_temporal_id}}"
+      }
+    },
+    {
+      "name": "Eliminar usuario temporal (ADMIN)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('El usuario sin historial se elimina', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+        ],
+        "url": "{{base_url}}/api/usuarios/{{usuario_temporal_id}}"
+      }
+    },
+    {
+      "name": "Crear alquiler autenticado",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('fecha_inicio', new Date(Date.now() + 86400000).toISOString());",
+              "pm.collectionVariables.set('fecha_fin', new Date(Date.now() + 3 * 86400000).toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('El alquiler se crea', () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('alquiler_id', pm.response.json().id);"
             ]
           }
         }
@@ -154,9 +248,43 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fechaInicio\": \"2026-10-25\",\n  \"fechaFin\": \"2026-10-27\",\n  \"items\": [\n    {\n      \"equipoId\": {{equipo_id}},\n      \"cantidad\": 1\n    }\n  ]\n}"
+          "raw": "{\n  \"fechaInicio\": \"{{fecha_inicio}}\",\n  \"fechaFin\": \"{{fecha_fin}}\",\n  \"items\": [\n    {\n      \"equipoId\": {{equipo_id}},\n      \"cantidad\": 1\n    }\n  ]\n}"
         },
         "url": "{{base_url}}/api/alquileres"
+      }
+    },
+    {
+      "name": "Consultar precio diario en USD",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/equipos/{{equipo_id}}/precio-usd"
+      }
+    },
+    {
+      "name": "Subir imagen del equipo (ADMIN)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "imagen",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{base_url}}/api/equipos/{{equipo_id}}/imagen"
+      }
+    },
+    {
+      "name": "Health check del sistema",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/salud"
       }
     },
     {
@@ -180,13 +308,81 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fechaInicio\": \"2026-10-25\",\n  \"fechaFin\": \"2026-10-27\",\n  \"items\": [\n    {\n      \"equipoId\": {{equipo_id}},\n      \"cantidad\": 999\n    }\n  ]\n}"
+          "raw": "{\n  \"fechaInicio\": \"{{fecha_inicio}}\",\n  \"fechaFin\": \"{{fecha_fin}}\",\n  \"items\": [\n    {\n      \"equipoId\": {{equipo_id}},\n      \"cantidad\": 999\n    }\n  ]\n}"
         },
         "url": "{{base_url}}/api/alquileres"
       }
     },
     {
+      "name": "Verificar rollback del stock",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('El intento fallido no altera el stock', () => pm.expect(pm.response.json().stock).to.eql(4));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/equipos/{{equipo_id}}"
+      }
+    },
+    {
+      "name": "Cancelar mi alquiler (CLIENTE)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('El cliente cancela su alquiler y libera el stock', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().estado).to.eql('CANCELADO'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/api/alquileres/{{alquiler_id}}"
+      }
+    },
+    {
+      "name": "Verificar devolución del stock",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cancelar devuelve el stock reservado', () => pm.expect(pm.response.json().stock).to.eql(5));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/equipos/{{equipo_id}}"
+      }
+    },
+    {
       "name": "Sin token (espera 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Sin token devuelve 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/auth/me"
@@ -194,6 +390,17 @@
     },
     {
       "name": "Sin permisos (CLIENTE crea equipo, espera 403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Un cliente no puede crear equipos', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -209,10 +416,13 @@
     }
   ],
   "variable": [
-    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "base_url", "value": "http://localhost:4000" },
     { "key": "token", "value": "" },
     { "key": "admin_token", "value": "" },
     { "key": "equipo_id", "value": "" },
-    { "key": "equipo_nombre", "value": "" }
+    { "key": "equipo_nombre", "value": "" },
+    { "key": "alquiler_id", "value": "" },
+    { "key": "fecha_inicio", "value": "" },
+    { "key": "fecha_fin", "value": "" }
   ]
 }
